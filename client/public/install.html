@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anonymous peer mental health support platform - Anonymous chat, real connections, anonymous support.">
+    <meta name="theme-color" content="#107C10">
+    <title>Mental Health Chat - Connect & Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fafbfc 0%, #f3f4f6 100%);
+            color: #1f2937;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid rgba(16, 124, 16, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #107C10 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav a {
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-left: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #107C10;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brain-bg {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #107C10 0%, #059669 50%, #0d9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #6b7280;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #107C10 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 124, 16, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 124, 16, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #107C10;
+            border: 2px solid #107C10;
+        }
+
+        .btn-secondary:hover {
+            background: #f0fdf4;
+            transform: translateY(-2px);
+        }
+
+        /* Installation Methods */
+        .methods {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .method-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+
+        .method-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(16, 124, 16, 0.1);
+            border-color: #107C10;
+        }
+
+        .method-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .method-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #107C10;
+        }
+
+        .method-card p {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .method-steps {
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #107C10;
+        }
+
+        .step {
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step strong {
+            color: #107C10;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badge.easy {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge.medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge.advanced {
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+
+        .feature p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        /* Browser Compatibility */
+        .compatibility {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            padding: 2rem;
+            background: #f3f4f6;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .compatibility h3 {
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+        }
+
+        .browser-list {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .browser-item {
+            text-align: center;
+        }
+
+        .browser-logo {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .browser-name {
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: #e5e7eb;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #107C10;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 124, 16, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(16, 124, 16, 0.6); }
+        }
+
+        .hero h1 {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .btn-primary {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        /* Modal for instructions */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border: 1px solid #107C10;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #6b7280;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #107C10;
+        }
+
+        .modal h2 {
+            color: #107C10;
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .modal-step {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-step strong {
+            color: #107C10;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-step p {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .code-block {
+            background: #f3f4f6;
+            border-left: 3px solid #107C10;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            color: #1f2937;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🧠 MH Chat</div>
+        <div>
+            <a href="#installation">Install</a>
+            <a href="#features">Features</a>
+            <a href="#support">Support</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Mental Health Chat</h1>
+            <p>Connect anonymously with people who understand. Share your story, listen to others, and find real support in a safe, judgment-free space.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="launchApp()">🚀 Launch App Now</button>
+                <button class="btn btn-secondary" onclick="showMethod('pwa')">📱 Install Guide</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <h4>100% Anonymous</h4>
+                <p>No signup, no emails, no personal data collected. Truly private conversations.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <h4>Real Connections</h4>
+                <p>Match with others who understand your journey. Support each other anonymously.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💬</div>
+                <h4>Instant Chat</h4>
+                <p>Real-time messaging with typing indicators and read status. Feels natural and responsive.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h4>Earn Rewards</h4>
+                <p>Get points for listening and supporting others. Help builds a better community.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h4>Safe Environment</h4>
+                <p>Report inappropriate behavior instantly. Moderated by real humans, for safety.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📲</div>
+                <h4>Works Everywhere</h4>
+                <p>Web app, Android, iPhone, desktop. Install once, use anywhere. Works offline too.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Methods -->
+    <section id="installation" class="methods">
+        <div class="method-card">
+            <div class="badge easy">⭐ iPhone</div>
+            <div class="method-icon">🍎</div>
+            <h3>iOS Installation</h3>
+            <p>Add to home screen in Safari</p>
+            <div class="method-steps">
+                <div class="step"><strong>1.</strong> Open Safari</div>
+                <div class="step"><strong>2.</strong> Go to app link</div>
+                <div class="step"><strong>3.</strong> Tap Share → Add to Home Screen</div>
+                <div class="step"><strong>⏱️ ~30 seconds</strong></div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="showMethod('iphone')">iPhone Guide</button>
+        </div>
+
+        <div class="method-card">
+            <div class="badge easy">⭐ Android</div>
+            <div class="method-icon">🤖</div>
+            <h3>Android Installation</h3>
+            <p>Install from Chrome browser</p>
+            <div class="method-steps">
+                <div class="step"><strong>1.</strong> Open Chrome</div>
+                <div class="step"><strong>2.</strong> Go to app link</div>
+                <div class="step"><strong>3.</strong> Tap Install prompt</div>
+                <div class="step"><strong>⏱️ ~1 minute</strong></div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="showMethod('android')">Android Guide</button>
+        </div>
+
+        <div class="method-card">
+            <div class="badge medium">🌐 Web</div>
+            <div class="method-icon">💻</div>
+            <h3>Use on Web</h3>
+            <p>Access directly without installation</p>
+            <div class="method-steps">
+                <div class="step"><strong>1.</strong> Open in any browser</div>
+                <div class="step"><strong>2.</strong> Works on desktop/mobile</div>
+                <div class="step"><strong>3.</strong> Bookmark for quick access</div>
+                <div class="step"><strong>⏱️ Instant</strong></div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="launchApp()">Open Now</button>
+        </div>
+
+        <div class="method-card">
+            <div class="badge advanced">📦 Play Store</div>
+            <div class="method-icon">🏪</div>
+            <h3>Google Play Store</h3>
+            <p>Native Android app (coming soon)</p>
+            <div class="method-steps">
+                <div class="step"><strong>1.</strong> Search on Play Store</div>
+                <div class="step"><strong>2.</strong> Tap Install</strong></div>
+                <div class="step"><strong>3.</strong> Open from app drawer</div>
+                <div class="step"><strong>⏱️ 1-2 minutes</strong></div>
+            </div>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="showMethod('playstore')">Learn More</button>
+        </div>
+
+        <div class="method-card">
+            <div class="badge advanced">🔧 Self-Host</div>
+            <div class="method-icon">🖥️</div>
+            <h3>Self-Host</h3>
+            <p>Run on your own server</p>
+            <div class="method-steps">
+                <div class="step"><strong>1.</strong> Clone GitHub repo</div>
+                <div class="step"><strong>2.</strong> Run Docker Compose</div>
+                <div class="step"><strong>3.</strong> Access at your IP</div>
+                <div class="step"><strong>⏱️ 5-10 minutes</strong></div>
+            </div>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="showMethod('selfhost')">View Docs</button>
+        </div>
+    </section>
+
+    <!-- Browser Compatibility -->
+    <div class="compatibility">
+        <h3>Works on Your Device</h3>
+        <div class="browser-list">
+            <div class="browser-item">
+                <div class="browser-logo">🔵</div>
+                <div class="browser-name">Chrome</div>
+            </div>
+            <div class="browser-item">
+                <div class="browser-logo">🟠</div>
+                <div class="browser-name">Firefox</div>
+            </div>
+            <div class="browser-item">
+                <div class="browser-logo">🔵</div>
+                <div class="browser-name">Edge</div>
+            </div>
+            <div class="browser-item">
+                <div class="browser-logo">📱</div>
+                <div class="browser-name">Safari iOS</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- iPhone Modal -->
+    <div id="iphoneModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('iphoneModal')">&times;</span>
+            <h2>🍎 iPhone Installation</h2>
+            
+            <div class="modal-step">
+                <strong>Step 1: Open Safari</strong>
+                <p>Use the Safari browser (not Chrome)</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Step 2: Go to App Link</strong>
+                <p>Open this webpage in Safari from your iPhone</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Step 3: Tap Share</strong>
+                <p>Look for the Share icon (↗️) at the bottom center</p>
+                <p>Tap it to open the share menu</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Step 4: Add to Home Screen</strong>
+                <p>Scroll down in the share menu</p>
+                <p>Tap <strong>"Add to Home Screen"</strong></p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Step 5: Customize & Add</strong>
+                <p>Enter a name (default: "Mental Health Chat")</p>
+                <p>Tap <strong>"Add"</strong> in top right</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Step 6: Launch App</strong>
+                <p>Open home screen and find the new app icon</p>
+                <p>Tap it to open in full-screen mode</p>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: #f0fdf4; border-radius: 6px; border-left: 3px solid #107C10;">
+                <strong style="color: #065f46;">💡 Tips:</strong>
+                <p style="color: #6b7280; margin-top: 0.5rem;">• App runs fullscreen without Safari UI</p>
+                <p style="color: #6b7280;">• Swipe down from top for status bar</p>
+                <p style="color: #6b7280;">• Works on iPhone, iPad, iPod Touch</p>
+                <p style="color: #6b7280;">• Auto-saves your chats locally</p>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="launchApp()">🚀 Open App</button>
+        </div>
+    </div>
+
+    <!-- Android Modal -->
+    <div id="androidModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('androidModal')">&times;</span>
+            <h2>🤖 Android Installation</h2>
+            
+            <div class="modal-step">
+                <strong>Step 1: Open Chrome</strong>
+                <p>Use Google Chrome browser (recommended)</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Step 2: Go to App Link</strong>
+                <p>Open this webpage in Chrome from your Android phone</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Option A: Automatic Install Prompt</strong>
+                <p>Wait 5-10 seconds for the install prompt to appear</p>
+                <p>Tap <strong>"Install"</strong> button</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Option B: Manual Install via Menu</strong>
+                <p>If no prompt appears, tap menu (⋮) in top right</p>
+                <p>Select <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong></p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Step 3: Confirm Installation</strong>
+                <p>Tap <strong>"Install"</strong> on the confirmation dialog</p>
+                <p>App installs in 1-2 seconds</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Step 4: Launch App</strong>
+                <p>Find the app in your app drawer</p>
+                <p>Or tap the launcher icon that appears</p>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: #fef3c7; border-radius: 6px; border-left: 3px solid #d97706;">
+                <strong style="color: #92400e;">📱 Works on:</strong>
+                <p style="color: #78350f; margin-top: 0.5rem;">• Chrome, Firefox, Edge browsers</p>
+                <p style="color: #78350f;">• Android 5.0 and higher</p>
+                <p style="color: #78350f;">• Best: Android 9+ with Chrome</p>
+            </div>
+
+            <div style="margin-top: 1rem; padding: 1rem; background: #dbeafe; border-radius: 6px; border-left: 3px solid #0ea5e9;">
+                <strong style="color: #0369a1;">💡 Troubleshooting:</strong>
+                <p style="color: #0c4a6e; margin-top: 0.5rem;">• No install prompt? Refresh the page</p>
+                <p style="color: #0c4a6e;">• Different browser? Try Chrome</p>
+                <p style="color: #0c4a6e;">• Issues? Check WiFi connection</p>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="launchApp()">🚀 Open App</button>
+        </div>
+    </div>
+
+    <!-- Play Store Modal -->
+    <div id="playstoreModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('playstoreModal')">&times;</span>
+            <h2>🏪 Google Play Store</h2>
+            
+            <div class="modal-step">
+                <strong>Coming Soon! 🎉</strong>
+                <p>We're currently submitting to Google Play Store for full native app experience.</p>
+                <p style="margin-top: 1rem;">In the meantime, use the web app above—it works just as well!</p>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: #fef3c7; border-radius: 6px; border-left: 3px solid #d97706;">
+                <strong style="color: #92400e;">📢 Want to be notified?</strong>
+                <p style="color: #78350f; margin-top: 0.5rem;">Enter your email below and we'll let you know when it's live:</p>
+                <input type="email" placeholder="your@email.com" style="width: 100%; padding: 0.7rem; border: 1px solid #d97706; border-radius: 6px; margin-top: 0.5rem;">
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Notify Me</button>
+            </div>
+
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem;" onclick="launchApp()">Use Web App Instead</button>
+        </div>
+    </div>
+
+    <!-- Self-Host Modal -->
+    <div id="selfhostModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('selfhostModal')">&times;</span>
+            <h2>💻 Self-Host Setup</h2>
+            
+            <div class="modal-step">
+                <strong>Prerequisites:</strong>
+                <p>• Git, Node.js 16+, Docker (optional)</p>
+                <p>• Your own server or local network access</p>
+            </div>
+
+            <div class="modal-step">
+                <strong>Option 1: Local Network (Easiest)</strong>
+                <div class="code-block">
+# On your Mac/PC:
+git clone https://github.com/yourusername/mental-health-chat.git
+cd mental-health-chat/server && PORT=5001 npm start
+
+# In another terminal:
+cd mental-health-chat/client && npm start
+
+# On Android phone (same WiFi):
+# Open Chrome and go to: http://YOUR_IP:3000
+                </div>
+            </div>
+
+            <div class="modal-step">
+                <strong>Option 2: Docker (Recommended)</strong>
+                <div class="code-block">
+cd mental-health-chat
+docker-compose up
+
+# Access at: http://localhost:3000
+                </div>
+            </div>
+
+            <div class="modal-step">
+                <strong>Find Your IP Address:</strong>
+                <div class="code-block">
+# Mac/Linux:
+ifconfig | grep "inet " | grep -v 127.0.0.1
+
+# Windows:
+ipconfig | findstr IPv4
+                </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="openGitHub()">📖 Full Documentation</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Mental Health Chat. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Support</a></p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; color: #9ca3af;">This is not a substitute for professional mental health care. If you're in crisis, please contact a professional.</p>
+    </footer>
+
+    <script>
+        // Modal functions
+        function showMethod(method) {
+            const modals = {
+                'pwa': 'pwaModal',
+                'playstore': 'playstoreModal',
+                'selfhost': 'selfhostModal'
+            };
+            document.getElementById(modals[method]).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Launch app function
+        function launchApp() {
+            // Replace with your actual app URL
+            const appUrl = window.location.origin.replace('install.html', '') + 'index.html';
+            window.location.href = '/';
+        }
+
+        // Open GitHub
+        function openGitHub() {
+            window.open('https://github.com/yourusername/mental-health-chat', '_blank');
+        }
+
+        // PWA install prompt handling
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            console.log('Install prompt available');
+        });
+
+        // Detect if app is installable
+        function checkInstallable() {
+            if (window.navigator.standalone) {
+                console.log('App is running as PWA');
+                document.body.style.paddingTop = '0'; // Remove nav if running as PWA
+            }
+        }
+
+        checkInstallable();
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('../service-worker.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed:', err));
+        }
+    </script>
+</body>
+</html>

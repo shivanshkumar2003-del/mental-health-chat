@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  mhc-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: mhc-server
+    env_file:
+      - ./server/.env.example
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  mhc-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: mhc-client
+    ports:
+      - "3000:80"
+    depends_on:
+      - mhc-server
+    restart: unless-stopped

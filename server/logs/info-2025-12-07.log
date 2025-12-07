@@ -1,0 +1,7 @@
+[2025-12-07T07:01:35.310Z] INFO: Starting Mental Health Chat Server v1.0.0 {"PORT":"5001","NODE_ENV":"development"}
+[2025-12-07T07:01:35.316Z] INFO: Shutting down server gracefully...
+[2025-12-07T07:01:35.316Z] INFO: Server closed
+[2025-12-07T07:01:53.107Z] INFO: Starting Mental Health Chat Server v1.0.0 {"PORT":"5001","NODE_ENV":"development"}
+[2025-12-07T07:01:53.113Z] INFO: ✅ Server running on port 5001
+[2025-12-07T07:01:53.113Z] INFO: 🌐 CORS enabled for: *
+[2025-12-07T07:01:53.113Z] INFO: 📊 Environment: development

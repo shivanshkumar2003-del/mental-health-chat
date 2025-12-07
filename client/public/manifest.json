@@ -1,0 +1,56 @@
+{
+  "name": "Mental Health Chat",
+  "short_name": "MH Chat",
+  "description": "Anonymous peer support chat platform for mental health conversations. Connect, share, and support others anonymously.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#107C10",
+  "background_color": "#fafbfc",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23107C10' width='192' height='192'/><text x='96' y='110' font-size='80' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>MH</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%23107C10' width='512' height='512'/><text x='256' y='320' font-size='200' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>MH</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "productivity"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%23fafbfc' width='540' height='720'/><text x='270' y='360' font-size='48' text-anchor='middle' fill='%23107C10'>Mental Health Chat</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect fill='%23fafbfc' width='1280' height='720'/><text x='640' y='360' font-size='48' text-anchor='middle' fill='%23107C10'>Mental Health Chat</text></svg>",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Connect Now",
+      "short_name": "Connect",
+      "description": "Start a new chat session",
+      "url": "/?mode=connect",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2300cc66' width='192' height='192'/><path d='M96 48 L96 144 M48 96 L144 96' stroke='white' stroke-width='12' stroke-linecap='round'/></svg>",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

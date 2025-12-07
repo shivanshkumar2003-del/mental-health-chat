@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Essential Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    
+    <!-- App Information -->
+    <meta name="description" content="Mental Health Chat - Anonymous peer support platform. Connect anonymously with people who understand you.">
+    <meta name="theme-color" content="#107C10">
+    <meta name="color-scheme" content="light">
+    
+    <!-- iPhone/iOS Specific -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MH Chat">
+    <meta name="apple-mobile-web-app-status-bar" content="default">
+    
+    <!-- iPhone App Icon (180x180 - required for iOS 11+) -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23107C10' width='180' height='180' rx='40'/><text x='90' y='105' font-size='70' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>🧠</text></svg>">
+    
+    <!-- Startup Screens for iPhone -->
+    <link rel="apple-touch-startup-image" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 1096'><rect fill='%23fafbfc' width='540' height='1096'/><rect fill='%23107C10' y='0' width='540' height='200'/><text x='270' y='120' font-size='48' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>🧠 MH Chat</text><text x='270' y='650' font-size='36' fill='%23107C10' text-anchor='middle' font-family='Arial'>Mental Health Chat</text></svg>" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+    
+    <!-- iPad Startup Screen -->
+    <link rel="apple-touch-startup-image" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1366'><rect fill='%23fafbfc' width='1024' height='1366'/><rect fill='%23107C10' y='0' width='1024' height='300'/><text x='512' y='180' font-size='80' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>🧠 MH Chat</text></svg>" media="(device-width: 768px) and (device-height: 1024px)">
+    
+    <!-- Android/General PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Mental Health Chat">
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23107C10' width='192' height='192'/><text x='96' y='130' font-size='100' text-anchor='middle' font-family='Arial'>🧠</text></svg>">
+    
+    <!-- Security & Performance -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="email=no">
+    
+    <!-- Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mental Health Chat">
+    <meta property="og:description" content="Anonymous peer support platform - Connect, share, and support others anonymously.">
+    <meta property="og:url" content="%PUBLIC_URL%/">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mental Health Chat">
+    <meta name="twitter:description" content="Anonymous peer support platform">
+    
+    <title>Mental Health Chat</title>
+</head>
+<body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    
+    <!-- React and App Scripts -->
+    <script src="%PUBLIC_URL%/index.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('%PUBLIC_URL%/service-worker.js')
+                    .then(registration => {
+                        console.log('✅ Service Worker registered:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // PWA Install Prompt Handling
+        let deferredPrompt;
+        let installPromptShown = false;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            console.log('✅ Install prompt available');
+            
+            // Show install UI if not on iOS
+            if (!window.navigator.standalone && !/(iPhone|iPad|iPod)/.test(navigator.userAgent)) {
+                showInstallPrompt();
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            console.log('✅ App successfully installed');
+            deferredPrompt = null;
+        });
+
+        function showInstallPrompt() {
+            if (installPromptShown) return;
+            installPromptShown = true;
+            
+            // You can add custom install UI here
+            // For now, just let the browser handle it
+        }
+
+        // Detect if running as PWA
+        if (window.navigator.standalone) {
+            console.log('✅ Running as standalone PWA app');
+            document.body.classList.add('pwa-standalone');
+        }
+
+        // Handle iOS web app detection
+        const isIOS = /(iPhone|iPad|iPod)/.test(navigator.userAgent);
+        const isInStandaloneMode = window.navigator.standalone;
+
+        if (isIOS && !isInStandaloneMode) {
+            console.log('💡 Tip for iOS: Use Share → Add to Home Screen to install');
+        }
+
+        // Prevent bounce scrolling
+        document.body.addEventListener('touchmove', function(e) {
+            if (e.target.closest('.chat-messages')) return; // Allow scroll in chat area
+            e.preventDefault();
+        }, { passive: false });
+
+        // Handle offline/online status
+        window.addEventListener('offline', () => {
+            console.log('❌ You are offline');
+        });
+
+        window.addEventListener('online', () => {
+            console.log('✅ You are back online');
+        });
+    </script>
+
+    <!-- CSS for PWA -->
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* iOS notch support */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+                padding-top: max(12px, env(safe-area-inset-top));
+                padding-bottom: max(12px, env(safe-area-inset-bottom));
+            }
+        }
+
+        #root {
+            width: 100%;
+            height: 100%;
+        }
+
+        body.pwa-standalone {
+            padding-top: 0;
+        }
+
+        /* Prevent pinch zoom */
+        input, textarea {
+            font-size: 16px !important;
+        }
+
+        /* Prevent text selection in UI */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+    </style>
+</body>
+</html>
