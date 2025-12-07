@@ -1,0 +1,14 @@
+
+{
+  "build": {
+    "builder": "@vercel/node"
+  },
+  "env": {
+    "PORT": {
+      "default": "5000"
+    },
+    "NODE_ENV": {
+      "default": "production"
+    }
+  }
+}
